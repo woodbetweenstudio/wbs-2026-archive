@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wood Between Studio — 2026 Archive & Time Capsule</title>
+  <meta name="description" content="An interactive 2026 Year in Review archive of open-source repos, browser games, developer tools, AI agents, and DEV articles shipped by Wood Between Studio." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171d27'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f5b952'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="pill accent">DEV New Year Challenge · 2026 Archive</span>
+        <span class="pill" id="data-source-pill">Snapshot · Dec 31, 2026</span>
+      </div>
+      <h1>Wood Between Studio<br /><span class="gold">2026 Archive</span></h1>
+      <p class="subtitle">
+        One year of small, practical software: local-first VS Code &amp; Obsidian tools, cozy browser games,
+        observable AI agents, verified open-data catalogs, and developer writing — all in one explorable time capsule.
+      </p>
+      <div class="hero-actions">
+        <button id="btn-refresh" class="btn primary" type="button">Refresh Live from GitHub &amp; DEV</button>
+        <a class="btn ghost" href="#capsule">Open Time Capsule</a>
+        <a class="btn ghost" href="https://github.com/woodbetweenstudio" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://dev.to/woodbetweenstudio" target="_blank" rel="noopener">DEV.to</a>
+      </div>
+      <div class="stats-grid" id="stats-grid" aria-label="2026 summary metrics"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="velocity-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="velocity-heading">2026 Shipping Timeline</h2>
+          <p class="muted">Click any bar to filter the archive to that day, or click again to clear.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot repo"></i>Repos</span>
+          <span><i class="dot post"></i>DEV Posts</span>
+        </div>
+      </div>
+      <div id="timeline-chart" class="chart-wrap"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="explorer-heading">
+      <div class="panel-head stack-sm">
+        <div>
+          <h2 id="explorer-heading">Archive Explorer</h2>
+          <p class="muted" id="result-count">Loading items…</p>
+        </div>
+        <div class="search-box">
+          <input id="search-input" type="search" placeholder="Search repos, posts, languages, tags… (press /)" aria-label="Search archive" />
+          <button id="btn-clear" class="btn small ghost" type="button" hidden>Clear</button>
+        </div>
+      </div>
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter by category"></div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <section class="panel" id="capsule" aria-labelledby="capsule-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="capsule-heading">2026 Time Capsule &amp; Lessons</h2>
+          <p class="muted">Four field notes we want to remember when 2027 gets busy.</p>
+        </div>
+      </div>
+      <div class="capsule-grid" id="capsule-grid"></div>
+
+      <div class="note-builder">
+        <h3>Seal Your Own 2027 Time-Capsule Note</h3>
+        <p class="muted">Saved locally in your browser (zero server tracking) and exportable as Markdown.</p>
+        <div class="note-row">
+          <input id="note-title" type="text" placeholder="One thing to ship or remember in 2027…" maxlength="120" />
+          <button id="btn-add-note" class="btn primary" type="button">Seal Note</button>
+          <button id="btn-export-notes" class="btn ghost" type="button">Export Markdown</button>
+        </div>
+        <ul id="note-list" class="note-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Built by <strong>Wood Between Studio</strong> for the <a href="https://dev.to/challenges/new-year-2026-12-30" target="_blank" rel="noopener">DEV New Year Challenge</a>. Open source (MIT) on <a href="https://github.com/woodbetweenstudio/wbs-2026-archive" target="_blank" rel="noopener">GitHub</a>.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
